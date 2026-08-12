@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.py[cod]
+tmp/
+software_testing_homework.zip
+test-results.xml
+
+# Experiment screenshots
+*.png
