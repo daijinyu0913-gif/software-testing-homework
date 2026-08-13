@@ -34,6 +34,14 @@ def test_get_posts_by_user(client: JsonPlaceholderClient) -> None:
     assert validate_post_list(posts, user_id=1)
 
 
+def test_get_comments(client: JsonPlaceholderClient) -> None:
+    comments = client.get_comments(1)
+
+    assert comments
+    assert all(comment["postId"] == 1 for comment in comments)
+    assert all("email" in comment and "body" in comment for comment in comments)
+
+
 @pytest.mark.parametrize("post_id", [1, 2, 3, 10, 50])
 def test_get_multiple_posts(
     client: JsonPlaceholderClient, post_id: int

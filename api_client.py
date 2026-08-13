@@ -32,6 +32,14 @@ class JsonPlaceholderClient:
         response.raise_for_status()
         return response.json()
 
+    def get_comments(self, post_id: int) -> List[Dict[str, Any]]:
+        """Return comments belonging to a post."""
+        response = requests.get(
+            f"{self.base_url}/posts/{post_id}/comments"
+        )
+        response.raise_for_status()
+        return response.json()
+
     def create_post(
         self, title: str, body: str, user_id: int
     ) -> Dict[str, Any]:
